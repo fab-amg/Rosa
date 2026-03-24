@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Osteria Nonna Rosa | Authentic Italian Restaurant</title>
+<meta name="description" content="Osteria Nonna Rosa - Authentic Italian dining in the heart of the city. Handmade pasta, wood-fired pizza, and the finest wines.">
+<meta property="og:title" content="Osteria Nonna Rosa | Authentic Italian Restaurant">
+<meta property="og:description" content="Handmade pasta, wood-fired pizza, and the finest wines.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0f0f0f;--bg2:#1a1a1a;--bg3:#242424;
+  --cream:#f5e6d3;--gold:#c9a96e;--gold-light:#dbb98a;
+  --text:#e8e0d6;--text-dim:#9a918a;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+a{color:var(--gold);text-decoration:none;transition:color .3s}
+a:hover{color:var(--gold-light)}
+img{max-width:100%;display:block}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s ease}
+.nav.scrolled{background:rgba(15,15,15,.95);backdrop-filter:blur(12px);padding:1rem 2rem;box-shadow:0 2px 30px rgba(0,0,0,.3)}
+.nav-logo{font-family:var(--serif);font-size:1.6rem;font-weight:700;color:var(--cream);letter-spacing:.05em}
+.nav-logo span{color:var(--gold);font-style:italic}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--text-dim);font-size:.85rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--cream)}
+.nav-links a:hover::after{width:100%}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.hamburger span{width:24px;height:2px;background:var(--cream);transition:all .3s}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(15,15,15,.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mobile-menu.active{display:flex}
+.mobile-menu a{font-family:var(--serif);font-size:2rem;color:var(--cream)}
+
+/* HERO */
+.hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1600&q=80') center/cover no-repeat;transform:scale(1.1)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,15,15,.4) 0%,rgba(15,15,15,.7) 60%,rgba(15,15,15,1) 100%)}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 2rem}
+.hero-sub{font-family:var(--sans);font-size:.8rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;opacity:0;transform:translateY(30px);animation:fadeUp .8s .3s forwards}
+.hero-title{font-family:var(--serif);font-size:clamp(3rem,8vw,7rem);font-weight:700;color:var(--cream);line-height:1;margin-bottom:.5rem;opacity:0;transform:translateY(30px);animation:fadeUp .8s .5s forwards}
+.hero-tagline{font-family:var(--serif);font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:400;font-style:italic;color:var(--text-dim);margin-bottom:3rem;opacity:0;transform:translateY(30px);animation:fadeUp .8s .7s forwards}
+.hero-ctas{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;opacity:0;transform:translateY(30px);animation:fadeUp .8s .9s forwards}
+.btn{padding:.9rem 2.5rem;font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;border:none;cursor:pointer;transition:all .3s}
+.btn-primary{background:var(--gold);color:var(--bg);border:2px solid var(--gold)}
+.btn-primary:hover{background:transparent;color:var(--gold)}
+.btn-outline{background:transparent;color:var(--cream);border:2px solid rgba(245,230,211,.3)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.scroll-indicator{position:absolute;bottom:3rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.8rem;opacity:0;animation:fadeUp .8s 1.2s forwards}
+.scroll-indicator span{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-dim)}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 2s infinite}
+
+/* SECTIONS */
+section{padding:7rem 2rem}
+.container{max-width:1200px;margin:0 auto}
+.section-label{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.section-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3.5rem);font-weight:700;color:var(--cream);margin-bottom:1rem;line-height:1.1}
+.section-line{width:60px;height:2px;background:var(--gold);margin-bottom:2.5rem}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-image{position:relative;overflow:hidden;aspect-ratio:4/5}
+.about-image img{width:100%;height:100%;object-fit:cover;filter:brightness(.9) saturate(.9)}
+.about-image::after{content:'';position:absolute;inset:0;border:1px solid rgba(201,169,110,.2)}
+.about-text p{color:var(--text-dim);margin-bottom:1.5rem;font-size:.95rem;line-height:1.8}
+.about-sig{font-family:var(--serif);font-size:1.4rem;font-style:italic;color:var(--gold);margin-top:2rem}
+
+/* MENU */
+.menu-section{background:var(--bg2)}
+.menu-tabs{display:flex;gap:1rem;margin-bottom:3rem;flex-wrap:wrap}
+.menu-tab{padding:.7rem 2rem;font-family:var(--sans);font-size:.8rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;background:transparent;color:var(--text-dim);border:1px solid rgba(245,230,211,.15);cursor:pointer;transition:all .3s}
+.menu-tab.active,.menu-tab:hover{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.menu-category{display:none}
+.menu-category.active{display:block}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.menu-item{padding:1.5rem 0;border-bottom:1px solid rgba(245,230,211,.08)}
+.menu-item-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.4rem}
+.menu-item-name{font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--cream)}
+.menu-item-price{font-family:var(--serif);font-size:1.1rem;color:var(--gold);white-space:nowrap;margin-left:1rem}
+.menu-item-dots{flex:1;border-bottom:1px dotted rgba(245,230,211,.15);margin:0 .5rem;min-width:20px;align-self:center}
+.menu-item-desc{font-size:.85rem;color:var(--text-dim);line-height:1.6}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,250px);gap:.5rem}
+.gallery-item{overflow:hidden;cursor:pointer;position:relative}
+.gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .6s;filter:brightness(.85) saturate(.85)}
+.gallery-item:hover img{transform:scale(1.08);filter:brightness(1) saturate(1)}
+.gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(15,15,15,.4),transparent);opacity:0;transition:opacity .3s}
+.gallery-item:hover::after{opacity:1}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--bg2)}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.test-card{padding:2.5rem;border:1px solid rgba(245,230,211,.08);position:relative}
+.test-quote{font-size:3rem;font-family:var(--serif);color:var(--gold);opacity:.3;line-height:1;margin-bottom:1rem}
+.test-text{font-size:.95rem;color:var(--text-dim);line-height:1.8;margin-bottom:1.5rem;font-style:italic}
+.test-author{font-weight:600;color:var(--cream);font-size:.9rem}
+.test-stars{color:var(--gold);margin-bottom:.5rem;font-size:.9rem;letter-spacing:.2em}
+
+/* LOCATION */
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.location-map{background:var(--bg3);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;border:1px solid rgba(245,230,211,.08);overflow:hidden}
+.location-map iframe{width:100%;height:100%;border:0;filter:grayscale(.8) brightness(.7) contrast(1.1)}
+.info-block{margin-bottom:2.5rem}
+.info-block h3{font-family:var(--serif);font-size:1.3rem;color:var(--cream);margin-bottom:1rem}
+.info-block p,.info-block a{color:var(--text-dim);font-size:.9rem;line-height:2}
+.hours-table{width:100%}
+.hours-table tr td{padding:.3rem 0;font-size:.9rem;color:var(--text-dim)}
+.hours-table tr td:last-child{text-align:right;color:var(--cream)}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid rgba(245,230,211,.06);padding:4rem 2rem 2rem}
+.footer-content{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem}
+.footer-logo{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--cream)}
+.footer-logo span{color:var(--gold);font-style:italic}
+.footer-social{display:flex;gap:1.5rem}
+.footer-social a{width:40px;height:40px;border:1px solid rgba(245,230,211,.15);display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-size:.8rem;transition:all .3s}
+.footer-social a:hover{border-color:var(--gold);color:var(--gold)}
+.footer-copy{width:100%;text-align:center;padding-top:2rem;border-top:1px solid rgba(245,230,211,.06);font-size:.75rem;color:var(--text-dim);letter-spacing:.05em}
+
+/* ANIMATIONS */
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.2)}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:2000;display:none;align-items:center;justify-content:center;cursor:zoom-out}
+.lightbox.active{display:flex}
+.lightbox img{max-width:90%;max-height:90vh;object-fit:contain}
+
+/* MOBILE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .about-grid,.menu-grid,.test-grid,.location-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gallery-item:nth-child(1){grid-column:span 2}
+  section{padding:5rem 1.5rem}
+  .about-grid{gap:3rem}
+  .hero-ctas{flex-direction:column;align-items:center}
+  .footer-content{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+  <a href="#" class="nav-logo">Nonna <span>Rosa</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#location">Visit</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMobile()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMobile()">About</a>
+  <a href="#menu" onclick="toggleMobile()">Menu</a>
+  <a href="#gallery" onclick="toggleMobile()">Gallery</a>
+  <a href="#testimonials" onclick="toggleMobile()">Reviews</a>
+  <a href="#location" onclick="toggleMobile()">Visit</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" role="banner">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-sub">Authentic Italian Since 1987</p>
+    <h1 class="hero-title">Osteria<br>Nonna Rosa</h1>
+    <p class="hero-tagline">Where every dish tells a story of tradition, family, and love</p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn btn-primary">View Our Menu</a>
+      <a href="tel:+31201234567" class="btn btn-outline">Reserve a Table</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image reveal">
+        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80" alt="Chef preparing fresh pasta" loading="lazy">
+      </div>
+      <div class="reveal">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">A Taste of<br>Tradition</h2>
+        <div class="section-line"></div>
+        <p class="about-text" style="color:var(--text-dim);margin-bottom:1.5rem;font-size:.95rem;line-height:1.8">Founded in 1987 by Rosa Bianchi, our osteria began as a small family kitchen where neighbors gathered for Sunday lunch. Three decades later, we still make every dish the way Nonna Rosa taught us &mdash; by hand, with patience, and with the finest ingredients from local farms and Italian importers.</p>
+        <p class="about-text" style="color:var(--text-dim);margin-bottom:1.5rem;font-size:.95rem;line-height:1.8">Our pasta is rolled fresh each morning. Our sauces simmer for hours. Our wood-fired oven has been burning since the day we opened. We believe that great food cannot be rushed &mdash; and neither can a great evening with the people you love.</p>
+        <p class="about-sig">~ Rosa Bianchi, Founder</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">What We Serve</span>
+      <h2 class="section-title">Our Menu</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" onclick="showMenu('antipasti')">Antipasti</button>
+      <button class="menu-tab" onclick="showMenu('primi')">Primi</button>
+      <button class="menu-tab" onclick="showMenu('secondi')">Secondi</button>
+      <button class="menu-tab" onclick="showMenu('dolci')">Dolci</button>
+    </div>
+    <div id="menu-antipasti" class="menu-category active">
+      <div class="menu-grid reveal">
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Burrata Pugliese</span><span class="menu-item-dots"></span><span class="menu-item-price">&euro;14</span></div>
+          <p class="menu-item-desc">Creamy burrata with heirloom tomatoes, basil oil, and aged balsamic</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Carpaccio di Manzo</span><span class="menu-item-dots"></span><span class="menu-item-price">&euro;16</span></div>
+          <p class="menu-item-desc">Thinly sliced beef tenderloin, rocket, parmesan shavings, truffle oil</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Calamari Fritti</span><span class="menu-item-dots"></span><span class="menu-item-price">&euro;13</span></div>
+          <p class="menu-item-desc">Lightly fried squid rings with lemon aioli and marinara</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Bruschetta Trio</span><span class="menu-item-dots"></span><span class="menu-item-price">&euro;11</span></div>
+          <p class="menu-item-desc">Classic tomato, wild mushroom, and nduja with ricotta on sourdough</p>
+        </div>
+      </div>
+    </div>
+    <div id="menu-primi" class="menu-category">
+      <div class="menu-grid reveal">
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Tagliatelle al Rag&ugrave;</span><span class="menu-item-dots"></span><span class="menu-item-price">&euro;18</span></div>
+          <p class="menu-item-desc">Handmade egg pasta with slow-cooked Bolognese, 8-hour simmer</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Cacio e Pepe</span><span class="menu-item-dots"></span><span class="menu-item-price">&euro;16</span></div>
+          <p class="menu-item-desc">Tonnarelli pasta, Pecorino Romano, freshly cracked black pepper</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Risotto ai Funghi</span><span class="menu-item-dots"></span><span class="menu-item-price">&euro;19</span></div>
+          <p class="menu-item-desc">Carnaroli rice with porcini, chanterelle, and truffle cream</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Gnocchi alla Sorrentina</span><span class="menu-item-dots"></span><span class="menu-item-price">&euro;17</span></div>
+          <p class="menu-item-desc">Potato gnocchi baked with San Marzano tomato, mozzarella, basil</p>
+        </div>
+      </div>
+    </div>
+    <div id="menu-secondi" class="menu-category">
+      <div class="menu-grid reveal">
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Branzino al Forno</span><span class="menu-item-dots"></span><span class="menu-item-price">&euro;26</span></div>
+          <p class="menu-item-desc">Whole roasted sea bass with herbs, capers, and lemon</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Ossobuco alla Milanese</span><span class="menu-item-dots"></span><span class="menu-item-price">&euro;28</span></div>
+          <p class="menu-item-desc">Braised veal shank with saffron risotto and gremolata</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Pollo alla Parmigiana</span><span class="menu-item-dots"></span><span class="menu-item-price">&euro;22</span></div>
+          <p class="menu-item-desc">Breaded chicken, tomato sauce, melted mozzarella, fresh basil</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Tagliata di Manzo</span><span class="menu-item-dots"></span><span class="menu-item-price">&euro;29</span></div>
+          <p class="menu-item-desc">Grilled ribeye steak, rocket, cherry tomatoes, aged parmesan</p>
+        </div>
+      </div>
+    </div>
+    <div id="menu-dolci" class="menu-category">
+      <div class="menu-grid reveal">
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Tiramis&ugrave; Classico</span><span class="menu-item-dots"></span><span class="menu-item-price">&euro;10</span></div>
+          <p class="menu-item-desc">Our famous recipe &mdash; mascarpone, espresso-soaked savoiardi, cocoa</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Panna Cotta</span><span class="menu-item-dots"></span><span class="menu-item-price">&euro;9</span></div>
+          <p class="menu-item-desc">Vanilla bean panna cotta with mixed berry compote</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Cannoli Siciliani</span><span class="menu-item-dots"></span><span class="menu-item-price">&euro;8</span></div>
+          <p class="menu-item-desc">Crispy shells filled with sweet ricotta, pistachios, chocolate chips</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-item-header"><span class="menu-item-name">Affogato</span><span class="menu-item-dots"></span><span class="menu-item-price">&euro;7</span></div>
+          <p class="menu-item-desc">Vanilla gelato drowned in a shot of hot espresso</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Our World</span>
+      <h2 class="section-title">Gallery</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80" alt="Restaurant interior" loading="lazy"></div>
+      <div class="gallery-item" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=500&q=80" alt="Pasta dish" loading="lazy"></div>
+      <div class="gallery-item" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80" alt="Wood-fired pizza" loading="lazy"></div>
+      <div class="gallery-item" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=500&q=80" alt="Wine selection" loading="lazy"></div>
+      <div class="gallery-item" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1587248720327-8eb72564be1e?w=500&q=80" alt="Chef at work" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testimonials">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">What People Say</span>
+      <h2 class="section-title">Guest Reviews</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="test-grid reveal">
+      <div class="test-card">
+        <div class="test-stars">&starf;&starf;&starf;&starf;&starf;</div>
+        <div class="test-quote">&ldquo;</div>
+        <p class="test-text">The best Italian food outside of Italy. The tagliatelle al rag&ugrave; transported me straight back to Bologna. Absolutely incredible.</p>
+        <p class="test-author">Sarah M. &mdash; Google Reviews</p>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">&starf;&starf;&starf;&starf;&starf;</div>
+        <div class="test-quote">&ldquo;</div>
+        <p class="test-text">We celebrated our anniversary here and it was magical. The atmosphere, the wine recommendations, the tiramis&ugrave; &mdash; everything was perfect.</p>
+        <p class="test-author">David &amp; Maria K. &mdash; TripAdvisor</p>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">&starf;&starf;&starf;&starf;&starf;</div>
+        <div class="test-quote">&ldquo;</div>
+        <p class="test-text">I come here every Friday. The staff knows my name, the pizza is unbeatable, and it feels like family. This is what dining should be.</p>
+        <p class="test-author">Thomas L. &mdash; Google Reviews</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Find Us</span>
+      <h2 class="section-title">Visit Us</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="location-grid reveal">
+      <div class="location-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2436.17!2d4.8952!3d52.3702!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTLCsDIyJzEyLjciTiA0wrA1Myc0Mi43IkU!5e0!3m2!1sen!2snl!4v1" loading="lazy" title="Restaurant location map"></iframe>
+      </div>
+      <div>
+        <div class="info-block">
+          <h3>Address</h3>
+          <p>Keizersgracht 123<br>1015 CJ Amsterdam<br>The Netherlands</p>
+        </div>
+        <div class="info-block">
+          <h3>Contact</h3>
+          <p><a href="tel:+31201234567">+31 20 123 4567</a><br><a href="mailto:info@nonnarosa.nl">info@nonnarosa.nl</a></p>
+        </div>
+        <div class="info-block">
+          <h3>Opening Hours</h3>
+          <table class="hours-table">
+            <tr><td>Monday</td><td>Closed</td></tr>
+            <tr><td>Tuesday - Thursday</td><td>17:00 - 22:00</td></tr>
+            <tr><td>Friday - Saturday</td><td>17:00 - 23:00</td></tr>
+            <tr><td>Sunday</td><td>12:00 - 21:00</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-logo">Nonna <span>Rosa</span></div>
+    <div class="footer-social">
+      <a href="#" aria-label="Instagram"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+      <a href="#" aria-label="Facebook"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385h-3.047v-3.47h3.047v-2.642c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953h-1.514c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385c5.736-.9 10.124-5.864 10.124-11.854z"/></svg></a>
+      <a href="#" aria-label="TripAdvisor"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.5 16.5c-1.933 0-3.5-1.567-3.5-3.5 0-.727.222-1.401.602-1.96L12 7.5l-2.602 3.54c.38.559.602 1.233.602 1.96 0 1.933-1.567 3.5-3.5 3.5S3 14.933 3 13s1.567-3.5 3.5-3.5c.577 0 1.121.14 1.602.387L12 4l3.898 5.887c.481-.247 1.025-.387 1.602-.387 1.933 0 3.5 1.567 3.5 3.5s-1.567 3.5-3.5 3.5z"/></svg></a>
+    </div>
+    <p class="footer-copy">&copy; 2026 Osteria Nonna Rosa. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img src="" alt="Gallery image enlarged" id="lightboxImg">
+</div>
+
+<script>
+// NAV SCROLL
+const nav=document.getElementById('nav');
+const heroBg=document.getElementById('heroBg');
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY;
+  nav.classList.toggle('scrolled',s>80);
+  if(heroBg)heroBg.style.transform=`scale(1.1) translateY(${s*.3}px)`;
+});
+
+// MOBILE MENU
+function toggleMobile(){
+  document.getElementById('mobileMenu').classList.toggle('active');
+}
+
+// MENU TABS
+function showMenu(cat){
+  document.querySelectorAll('.menu-category').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('menu-'+cat).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// LIGHTBOX
+function openLightbox(el){
+  const img=el.querySelector('img');
+  document.getElementById('lightboxImg').src=img.src;
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow='';
+}
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}});
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
